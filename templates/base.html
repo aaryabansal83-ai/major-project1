@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Page Title -->
+  <title>Campus Canteen Delivery 🍴</title>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="topbar">
+    <!-- Brand / Logo -->
+    <a href="{{ url_for('index') }}" class="brand">🍜 Campus Canteen</a>
+
+    <!-- Navigation Links -->
+    <div class="navlinks">
+      <a href="{{ url_for('index') }}">Order Food</a>
+      <a href="{{ url_for('orders') }}">All Requests</a>
+    </div>
+  </nav>
+
+  <!-- Main Page Content -->
+  <main class="container">
+
+    <!-- Flash messages (success, error, info, etc.) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Page-specific content will be injected here -->
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <small>Made by Aarya Bansal</small>
+  </footer>
+
+</body>
+</html>

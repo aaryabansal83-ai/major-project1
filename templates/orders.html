@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <!-- Page Title -->
+  <h1>All Food Requests 📝</h1>
+
+  <!-- Search Bar -->
+  <form method="get" action="{{ url_for('orders') }}" class="search">
+    <input 
+      name="q" 
+      placeholder="Search by room, block, or food..." 
+      value="{{ request.args.get('q','') }}"
+    >
+    <button type="submit">🔍 Search</button>
+  </form>
+
+  <!-- Orders Grid -->
+  <section class="grid">
+    {% for order in orders %}
+      <!-- Each Order Card -->
+      <article class="card order-card">
+        
+        <!-- Order Meta Info -->
+        <div class="meta">
+          <strong>#{{ order.id }}</strong>
+          <span class="tiny">
+            {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}
+          </span>
+        </div>
+
+        <!-- Order Details -->
+        <div>
+          <div>
+            <strong>Room:</strong> 
+            {{ order.room }} {% if order.block %} ({{ order.block }}){% endif %}
+          </div>
+          <div><strong>Items:</strong> {{ order.items }}</div>
+          <div><strong>Status:</strong> 🍽️ {{ order.status }}</div>
+          <div>
+            <strong>Delivery Hero:</strong> 
+            {{ order.assigned.name if order.assigned else '— not yet assigned' }}
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card-actions">
+          <a class="btn-small" href="{{ url_for('order_detail', order_id=order.id) }}">Open</a>
+          <a class="btn-small" href="{{ url_for('assign', order_id=order.id) }}">Assign Hero</a>
+        </div>
+      </article>
+    {% else %}
+      <!-- Empty State -->
+      <p>No orders yet. Be the first to get some food! 🍕</p>
+    {% endfor %}
+  </section>
+
+  <hr>
+
+  <!-- Delivery Hero Management Section -->
+  <h3>Manage Delivery Heroes 🚴</h3>
+
+  <!-- Add New Hero -->
+  <form 
+    action="{{ url_for('add_delivery_person') }}" 
+    method="post" 
+    class="inline-form"
+  >
+    <input name="name" placeholder="Hero name" required>
+    <input name="phone" placeholder="Phone">
+    <button type="submit">Add Hero</button>
+  </form>
+
+  <!-- List of Heroes -->
+  <ul class="dp-list">
+    {% for dp in delivery_people %}
+      <li>
+        {{ dp.name }} ({{ dp.phone }})
+        <!-- Toggle Hero Availability -->
+        <form 
+          action="{{ url_for('toggle_delivery_person', dp_id=dp.id) }}" 
+          method="post" 
+          style="display:inline"
+        >
+          <button class="btn-small" type="submit">
+            {{ 'Deactivate' if dp.active else 'Activate' }}
+          </button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+

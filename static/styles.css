@@ -1,0 +1,198 @@
+/* 🎨 Global Theme Variables*/
+:root {
+  --bg: #9fb1e4;        /* Page background */
+  --card: #ffffff;      /* Card + navbar background */
+  --accent: #2b6cb0;    /* Primary button / brand color */
+  --muted: #666;        /* Muted text */
+}
+
+/* 🧱 Reset & Base Styles*/
+* {
+  box-sizing: border-box; /* Make width/height predictable */
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+}
+
+/* 🔝 Top Navigation Bar*/
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.navlinks a {
+  margin-left: 12px;
+  color: #333;
+  text-decoration: none;
+}
+
+/* 📦 Layout Container*/
+.container {
+  max-width: 960px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+/*  📝 Typography*/
+h1 {
+  margin-bottom: 8px;
+}
+
+.lead {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* 📇 Cards & Boxes*/
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(20, 20, 50, .04);
+}
+
+/* 📝 Forms */
+.form label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+/* 🔘 Buttons */
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-muted {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #333;
+}
+
+.btn-small {
+  background: #eee;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* 🖼️ Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.order-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ℹ️ Meta & Small Text*/
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tiny {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ⚡ Flash Messages */
+.flash-wrap {
+  margin-bottom: 12px;
+}
+
+.flash {
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+/* Success Message */
+.flash.success {
+  background: #edf7ee;
+  border-left: 4px solid #2b8a3e;
+}
+
+/* Error Message */
+.flash.error {
+  background: #fff0f0;
+  border-left: 4px solid #d53f3f;
+}
+
+/* Info Message */
+.flash.info {
+  background: #f0f7ff;
+  border-left: 4px solid #3182ce;
+}
+
+/* 👥 Delivery Heroes List*/
+.inline-form input {
+  padding: 8px;
+  margin-right: 6px;
+}
+
+.dp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 📌 Footer */
+.footer {
+  padding: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+/* 🔍 Search Box */
+.search {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.search input {
+  flex: 1;
+}

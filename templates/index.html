@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <!-- Page Heading -->
+  <h1>Welcome to Campus Canteen 🍴</h1>
+  <p class="lead">
+    Order your favorite snacks and meals and we’ll bring them right to your room 🏠
+  </p>
+
+  <!-- Order Form -->
+  <form action="{{ url_for('place_order') }}" method="post" class="card form">
+
+    <!-- Room Number -->
+    <label>
+      Your Room Number
+      <input 
+        type="text" 
+        name="room" 
+        placeholder="e.g. R201 or 12A" 
+        required
+      >
+    </label>
+
+    <!-- Block (optional) -->
+    <label>
+      Your Block (optional)
+      <input 
+        type="text" 
+        name="block" 
+        placeholder="Block A"
+      >
+    </label>
+
+    <!-- Food Items -->
+    <label>
+      What would you like to eat? 😋
+      <input 
+        type="text" 
+        name="items" 
+        placeholder="2 Maggi, 1 Cold Coffee" 
+        required
+      >
+    </label>
+
+    <!-- Extra Notes -->
+    <label>
+      Any special notes? (optional)
+      <textarea 
+        name="notes" 
+        placeholder="Less spicy please, or ring the bell twice"
+      ></textarea>
+    </label>
+
+    <!-- Action Buttons -->
+    <div style="display: flex; gap: 8px;">
+      <!-- Submit Order -->
+      <button class="btn" type="submit">Place My Order 🍔</button>
+      
+      <!-- View All Orders -->
+      <a class="btn-muted" href="{{ url_for('orders') }}">
+        See All Requests
+      </a>
+    </div>
+  </form>
+{% endblock %}

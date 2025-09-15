@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <!-- Page Heading -->
+  <h1>Assign Delivery Hero 🚴</h1>
+
+  <!-- Order Summary Card -->
+  <div class="card">
+    <p><strong>Order #{{ order.id }}</strong></p>
+    <p>
+      <strong>Room:</strong> {{ order.room }}
+      <!-- Show block only if available -->
+      {% if order.block %}
+        ({{ order.block }})
+      {% endif %}
+    </p>
+    <p><strong>Items:</strong> {{ order.items }}</p>
+  </div>
+
+  <!-- Assign Delivery Person Form -->
+  <form action="{{ url_for('assign', order_id=order.id) }}" method="post" class="form card">
+
+    <!-- Dropdown to choose a delivery hero -->
+    <label>
+      Choose a Delivery Hero
+      <select name="delivery_person" required>
+        <option value="">-- select hero --</option>
+        {% for dp in delivery_people %}
+          <option value="{{ dp.id }}">
+            {{ dp.name }} ({{ dp.phone }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <!-- Buttons (Submit + Cancel) -->
+    <div style="display: flex; gap: 8px;">
+      <button class="btn" type="submit">Assign 🚀</button>
+      <a class="btn-muted" href="{{ url_for('orders') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

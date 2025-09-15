@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <!-- Page Title -->
+  <h1>Order #{{ order.id }} Details 🍲</h1>
+
+  <!-- Order Information Card -->
+  <div class="card">
+    <!-- Room + Block -->
+    <p>
+      <strong>Room:</strong> 
+      {{ order.room }} 
+      {% if order.block %} ({{ order.block }}){% endif %}
+    </p>
+
+    <!-- Items Ordered -->
+    <p>
+      <strong>Items:</strong> 
+      {{ order.items }}
+    </p>
+
+    <!-- Special Notes -->
+    <p>
+      <strong>Notes:</strong> 
+      {{ order.notes or '— none —' }}
+    </p>
+
+    <!-- Assigned Delivery Person -->
+    <p>
+      <strong>Delivery Hero:</strong> 
+      {{ order.assigned.name if order.assigned else '— not assigned' }}
+    </p>
+
+    <!-- Current Status -->
+    <p>
+      <strong>Status:</strong>
+      {% if order.status == 'Pending' %}
+        ⏳ Waiting to Cook
+      {% elif order.status == 'Assigned' %}
+        🚴 Picked by a Delivery Hero
+      {% elif order.status == 'Out for Delivery' %}
+        🚚 On the Way
+      {% elif order.status == 'Delivered' %}
+        ✅ Delivered
+      {% else %}
+        ❌ Cancelled
+      {% endif %}
+    </p>
+  </div>
+
+  <!-- Status Update Form -->
+  <form 
+    action="{{ url_for('update_status', order_id=order.id) }}" 
+    method="post" 
+    class="form card"
+  >
+    <!-- Dropdown for selecting new status -->
+    <label>
+      Update Status
+      <select name="status">
+        {% for s in ['Pending','Assigned','Out for Delivery','Delivered','Cancelled'] %}
+          <option value="{{ s }}" {% if order.status==s %}selected{% endif %}>
+            {{ s }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <!-- Buttons -->
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="btn" type="submit">Update ✅</button>
+      <a class="btn-muted" href="{{ url_for('orders') }}">Back</a>
+    </div>
+  </form>
+{% endblock %}
+
